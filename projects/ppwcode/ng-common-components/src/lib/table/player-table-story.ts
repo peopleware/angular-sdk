@@ -207,12 +207,8 @@ export const playerStoryDecorators = [
         </div>
         @if (selectionAndDrag()) {
             <p>Players older than 32 cannot be selected. Drag a row using its handle to change the order.</p>
-            <p>
-                Selected IDs: <span data-testid="selected-ids">{{ selectedIds() | json }}</span>
-            </p>
-            <p>
-                Current order: <span data-testid="row-order">{{ rowOrder() | json }}</span>
-            </p>
+            <p>Selected IDs: <span data-testid="selected-ids">{{ selectedIds() | json }}</span></p>
+            <p>Current order: <span data-testid="row-order">{{ rowOrder() | json }}</span></p>
         }
         @if (rowActions()) {
             <p>Click or Ctrl-click a row. Clicking the active-status column does not trigger the row action.</p>

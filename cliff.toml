@@ -50,5 +50,5 @@ commit_parsers = [
     { message = '^revert[(:!]', group = "<!-- 6 -->Reverts" },
     { message = '^(chore|build|ci|test|style)[(:!]', skip = true },
     { message = '^refactor[(:!]', group = "<!-- 7 -->Refactoring" },
-    { message = '.*', group = "<!-- 8 -->Other changes" },
+    { message = '.*', group = "<!-- 8 -->Other changes" }
 ]

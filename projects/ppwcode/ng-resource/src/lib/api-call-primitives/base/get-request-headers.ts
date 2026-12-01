@@ -21,7 +21,11 @@ type HttpHeadersConstructorParam = string | { [p: string]: string | number | (st
  * - `undefined`, indicating no headers configuration is provided
  */
 export type RequestHeadersConfig =
-    HttpHeaders | HttpHeadersConstructorParam | (() => HttpHeaders) | (() => HttpHeadersConstructorParam) | undefined
+    | HttpHeaders
+    | HttpHeadersConstructorParam
+    | (() => HttpHeaders)
+    | (() => HttpHeadersConstructorParam)
+    | undefined
 
 /**
  * Retrieves or constructs the HTTP headers based on the provided configuration.
