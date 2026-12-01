@@ -21,8 +21,8 @@ export default config
 
 Key requirements:
 
--   Map the real application's static assets into Storybook, especially translation files, fonts, and other shared resources.
--   Keep `main.ts` aligned with the real project layout instead of copying a generic template.
+- Map the real application's static assets into Storybook, especially translation files, fonts, and other shared resources.
+- Keep `main.ts` aligned with the real project layout instead of copying a generic template.
 
 ## Preview Configuration (`.storybook/preview.ts`)
 
@@ -91,6 +91,6 @@ export default preview
 
 Key requirements:
 
--   Mirror the application's global providers and visual setup closely enough that stories render like the real UI.
--   Ensure Storybook picks up the same typography classes, translation loading, theme switching, and shared component defaults as the app.
--   When the project's styling or provider setup changes, update Storybook config in the same change.
+- Mirror the application's global providers and visual setup closely enough that stories render like the real UI.
+- Ensure Storybook picks up the same typography classes, translation loading, theme switching, and shared component defaults as the app.
+- When the project's styling or provider setup changes, update Storybook config in the same change.

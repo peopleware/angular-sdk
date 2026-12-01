@@ -21,8 +21,8 @@ export class ExampleComponent {
 
 ## Inputs
 
--   `severity` is required. Use one of `Severity.success`, `Severity.error`, `Severity.warning`, or `Severity.info`.
--   `message` is optional. Pass a string when plain text is enough.
+- `severity` is required. Use one of `Severity.success`, `Severity.error`, `Severity.warning`, or `Severity.info`.
+- `message` is optional. Pass a string when plain text is enough.
 
 ## Content Projection
 
@@ -36,6 +36,6 @@ When `message` is omitted, project custom markup inside the component:
 
 ## Guidance
 
--   Prefer the `message` input for simple text-only messages.
--   Prefer projected content when the message needs formatting, icons, links, or multiple elements.
--   Expose `Severity` on the component class when the template needs enum members.
+- Prefer the `message` input for simple text-only messages.
+- Prefer projected content when the message needs formatting, icons, links, or multiple elements.
+- Expose `Severity` on the component class when the template needs enum members.

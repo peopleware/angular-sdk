@@ -6,12 +6,12 @@ Use the exported logging contracts when multiple parts of the app should speak t
 
 Primary public exports:
 
--   `Logger`
--   `LoggerOptions`
--   `InMemoryLogger`
+- `Logger`
+- `LoggerOptions`
+- `InMemoryLogger`
 
 ## Usage Guidelines
 
--   Depend on the logger abstraction in shared or cross-cutting code instead of hardcoding `console.*`.
--   Use `InMemoryLogger` when tests, demos, or diagnostics need to inspect logged output after the fact.
--   Keep logging focused on diagnostics and supportability, not business behavior.
+- Depend on the logger abstraction in shared or cross-cutting code instead of hardcoding `console.*`.
+- Use `InMemoryLogger` when tests, demos, or diagnostics need to inspect logged output after the fact.
+- Keep logging focused on diagnostics and supportability, not business behavior.

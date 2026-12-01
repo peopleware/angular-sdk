@@ -154,10 +154,10 @@ export class ExampleComponent {
 
 Use the same exported column APIs as `TableComponent`, together with the `FormTableComponent` class:
 
--   `PpwTableModule` to make `ppw-form-table`, `ppw-column`, `ppw-column-header`, `ppw-column-cell`, and `ppw-empty-page` available.
--   `FormTableComponent` when you want to call `addControl()` or `removeControl()` from component code.
--   `ppw-column` and template directives for editable cells.
--   `PpwTableOptions` for layout, widths, hover behavior, and click handling.
+- `PpwTableModule` to make `ppw-form-table`, `ppw-column`, `ppw-column-header`, `ppw-column-cell`, and `ppw-empty-page` available.
+- `FormTableComponent` when you want to call `addControl()` or `removeControl()` from component code.
+- `ppw-column` and template directives for editable cells.
+- `PpwTableOptions` for layout, widths, hover behavior, and click handling.
 
 For editable rows, prefer `type="template"` columns so the cell template can bind directly to form controls on the current `FormGroup`.
 
@@ -165,21 +165,21 @@ For editable rows, prefer `type="template"` columns so the cell template can bin
 
 `FormTableComponent` expects a `FormArray<FormGroup>` as its `data` input.
 
--   Each row passed to `ppw-column-cell` is the current `FormGroup`.
--   Event outputs such as `selectionChanged` and `orderChanged` still use `TableRecord<T>`, where `initialRecord` is the original row `FormGroup`.
--   The table reuses the same public options and outputs as `TableComponent`.
+- Each row passed to `ppw-column-cell` is the current `FormGroup`.
+- Event outputs such as `selectionChanged` and `orderChanged` still use `TableRecord<T>`, where `initialRecord` is the original row `FormGroup`.
+- The table reuses the same public options and outputs as `TableComponent`.
 
 ## Common Patterns
 
--   Keep the parent `<form>` around the `ppw-form-table` so all row controls participate in the same reactive form.
--   Use `viewChild.required(FormTableComponent)` when you want to call `addControl()` and `removeControl()` from the host component.
--   Define action columns as template columns with a custom header button for add and row buttons for delete or duplicate actions.
--   Use `trackBy` with the `FormGroup` instance itself when rows are identified by control identity rather than a persisted id.
--   Bind form controls from the row template with `record.controls.fieldName` or `record.get('fieldName')`.
+- Keep the parent `<form>` around the `ppw-form-table` so all row controls participate in the same reactive form.
+- Use `viewChild.required(FormTableComponent)` when you want to call `addControl()` and `removeControl()` from the host component.
+- Define action columns as template columns with a custom header button for add and row buttons for delete or duplicate actions.
+- Use `trackBy` with the `FormGroup` instance itself when rows are identified by control identity rather than a persisted id.
+- Bind form controls from the row template with `record.controls.fieldName` or `record.get('fieldName')`.
 
 ## Guidance
 
--   Prefer `FormTableComponent` when each row is editable and should stay synchronized with a reactive form model.
--   Prefer `TableComponent` when the rows are plain objects and editing happens outside the table.
--   Use only public column directives from `@ppwcode/ng-common-components` for column definitions, not internal column classes.
--   If rows can be added or removed from the UI, use the component methods `addControl()` and `removeControl()` instead of manually mutating the `FormArray` without refreshing the table.
+- Prefer `FormTableComponent` when each row is editable and should stay synchronized with a reactive form model.
+- Prefer `TableComponent` when the rows are plain objects and editing happens outside the table.
+- Use only public column directives from `@ppwcode/ng-common-components` for column definitions, not internal column classes.
+- If rows can be added or removed from the UI, use the component methods `addControl()` and `removeControl()` instead of manually mutating the `FormArray` without refreshing the table.

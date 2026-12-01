@@ -36,64 +36,64 @@ body {
 
 Available variables for `ppw-expandable-card`:
 
--   `--ppw-expandable-card-header-background-color`
--   `--ppw-expandable-card-header-indicator-color`
--   `--ppw-expandable-card-header-text-color`
--   `--ppw-expandable-card-header-height-collapsed`
-    Defaults to `32px`.
--   `--ppw-expandable-card-header-height-expanded`
-    Defaults to `32px`.
+- `--ppw-expandable-card-header-background-color`
+- `--ppw-expandable-card-header-indicator-color`
+- `--ppw-expandable-card-header-text-color`
+- `--ppw-expandable-card-header-height-collapsed`
+  Defaults to `32px`.
+- `--ppw-expandable-card-header-height-expanded`
+  Defaults to `32px`.
 
 ## Message Bar
 
 Available variables for `ppw-message-bar`:
 
--   `--ppw-message-bar-error-background-color`
--   `--ppw-message-bar-error-text-color`
--   `--ppw-message-bar-info-background-color`
--   `--ppw-message-bar-info-text-color`
--   `--ppw-message-bar-margin`
-    Adds extra margin to the outer section of the message bar.
--   `--ppw-message-bar-spacing`
-    Adds extra spacing to the inner section of the message bar.
--   `--ppw-message-bar-success-background-color`
--   `--ppw-message-bar-success-text-color`
--   `--ppw-message-bar-warning-background-color`
--   `--ppw-message-bar-warning-text-color`
+- `--ppw-message-bar-error-background-color`
+- `--ppw-message-bar-error-text-color`
+- `--ppw-message-bar-info-background-color`
+- `--ppw-message-bar-info-text-color`
+- `--ppw-message-bar-margin`
+  Adds extra margin to the outer section of the message bar.
+- `--ppw-message-bar-spacing`
+  Adds extra spacing to the inner section of the message bar.
+- `--ppw-message-bar-success-background-color`
+- `--ppw-message-bar-success-text-color`
+- `--ppw-message-bar-warning-background-color`
+- `--ppw-message-bar-warning-text-color`
 
 ## Table
 
 Available variables for `ppw-table`:
 
--   `--ppw-table-height`
--   `--ppw-table-row-highlight-background-color`
--   `--ppw-table-row-highlight-sticky-background-color`
-    This should not be transparent, otherwise overlapping sticky content can show through.
+- `--ppw-table-height`
+- `--ppw-table-row-highlight-background-color`
+- `--ppw-table-row-highlight-sticky-background-color`
+  This should not be transparent, otherwise overlapping sticky content can show through.
 
 ## Dashboard Items Table
 
 Available variables for `ppw-dashboard-items-table`:
 
--   `--ppw-dashboard-wrapper-container-vertical-margin`
-    Default: `0`.
--   `--ppw-dashboard-items-table-width`
-    Default: `800px`. Set this to `100%` when the dashboard should span the available width.
--   `--ppw-dashboard-item-card-margin`
-    Default: `8px`.
--   `--ppw-dashboard-item-card-image-vertical-padding`
-    Default: `32px`. On screens up to `425px`, this becomes `16px`.
--   `--ppw-dashboard-item-card-image-horizontal-padding`
-    Default: `32px`. On screens up to `840px`, this becomes `0`.
--   `--ppw-dashboard-item-card-image-font-size`
-    Default: `140px`. On screens up to `425px`, this becomes `60px`.
--   `--ppw-dashboard-item-card-header-text-align`
-    Default: `start`. On screens up to `425px`, this becomes `center`.
--   `--ppw-dashboard-items-table-primary-color`
--   `--ppw-dashboard-items-table-background-color`
+- `--ppw-dashboard-wrapper-container-vertical-margin`
+  Default: `0`.
+- `--ppw-dashboard-items-table-width`
+  Default: `800px`. Set this to `100%` when the dashboard should span the available width.
+- `--ppw-dashboard-item-card-margin`
+  Default: `8px`.
+- `--ppw-dashboard-item-card-image-vertical-padding`
+  Default: `32px`. On screens up to `425px`, this becomes `16px`.
+- `--ppw-dashboard-item-card-image-horizontal-padding`
+  Default: `32px`. On screens up to `840px`, this becomes `0`.
+- `--ppw-dashboard-item-card-image-font-size`
+  Default: `140px`. On screens up to `425px`, this becomes `60px`.
+- `--ppw-dashboard-item-card-header-text-align`
+  Default: `start`. On screens up to `425px`, this becomes `center`.
+- `--ppw-dashboard-items-table-primary-color`
+- `--ppw-dashboard-items-table-background-color`
 
 ## Guidance
 
--   Put these variables in a global stylesheet so every instance of the component library sees the same theme.
--   Start from the brand colors and spacing tokens your app already uses, then map only the variables you need.
--   When theming sticky table rows, keep `--ppw-table-row-highlight-sticky-background-color` opaque.
--   For dashboard layouts, prefer `--ppw-dashboard-items-table-width: 100%` when the cards should fill the container.
+- Put these variables in a global stylesheet so every instance of the component library sees the same theme.
+- Start from the brand colors and spacing tokens your app already uses, then map only the variables you need.
+- When theming sticky table rows, keep `--ppw-table-row-highlight-sticky-background-color` opaque.
+- For dashboard layouts, prefer `--ppw-dashboard-items-table-width: 100%` when the cards should fill the container.

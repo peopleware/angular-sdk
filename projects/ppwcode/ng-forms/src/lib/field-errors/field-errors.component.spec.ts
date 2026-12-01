@@ -50,13 +50,10 @@ describe('FieldErrorsComponent', () => {
     it('displays the translated first validation error', async () => {
         const field = TestBed.runInInjectionContext(() =>
             form(signal('invalid'), (path) =>
-                validate(
-                    path,
-                    (): Array<ValidationError> => [
-                        { kind: 'first', message: 'First error' },
-                        { kind: 'second', message: 'Second error' }
-                    ]
-                )
+                validate(path, (): Array<ValidationError> => [
+                    { kind: 'first', message: 'First error' },
+                    { kind: 'second', message: 'Second error' }
+                ])
             )
         )
 
