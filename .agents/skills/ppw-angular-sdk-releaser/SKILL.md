@@ -13,7 +13,7 @@ description: Use when preparing a PPWCode Angular SDK release by updating librar
 4. Run `node .agents/skills/ppw-angular-sdk-releaser/scripts/bump-version.js <version>`. If it fails, stop and report the error.
 5. Run `npm exec -- git-cliff --config cliff.toml --tag <version> --output CHANGELOG.md` from the repository root.
 6. Run `npm run format:lint`.
-7. Run `npm run format:prettier`.
+7. Run `npm run format:oxfmt`.
 8. Inspect the release diff, including `CHANGELOG.md`, and confirm that its newest release section uses the target version and the expected previous release boundary.
 9. Stage only the intended version bump files and `CHANGELOG.md` with explicit paths, including the changelog if it is newly created. Review `git diff --cached` and commit with `git commit -m "Bump version to <version>"`.
 

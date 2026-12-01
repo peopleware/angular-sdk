@@ -80,7 +80,7 @@ To write that version into the complete changelog before the actual release tag 
 
 ```sh
 npm exec -- git-cliff --config cliff.toml --tag 22.5.0 --output CHANGELOG.md
-npm run format:prettier
+npm run format:oxfmt
 npm run format:lint
 ```
 
