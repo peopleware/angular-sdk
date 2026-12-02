@@ -16,11 +16,11 @@ This project contains the ppwcode Angular schematics to add our Angular SDK to a
 
 Adds the Angular SDK to a project:
 
--   Add dependencies
--   Add Angular ESLint
--   Add Angular Material
--   Configure Angular Vitest runner
--   Modify package.json scripts
+- Add dependencies
+- Add Angular ESLint
+- Add Angular Material
+- Configure Angular Vitest runner
+- Modify package.json scripts
 
 ## Development
 

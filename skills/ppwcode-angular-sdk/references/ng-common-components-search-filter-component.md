@@ -48,16 +48,16 @@ export class ExampleComponent {
 
 ## Inputs
 
--   `submitDisabled` defaults to `false`. Set it to `true` to disable the Search button and Enter key submission.
--   `clearDisabled` defaults to `false`. Set it to `true` to disable the Reset button.
--   `allowReset` defaults to `true`. Set it to `false` to hide the Reset button and disable the reset keyboard shortcut.
--   `searchLabel` defaults to `'Search'`. Override it to customize the Search button label.
--   `resetLabel` defaults to `'Reset'`. Override it to customize the Reset button label.
+- `submitDisabled` defaults to `false`. Set it to `true` to disable the Search button and Enter key submission.
+- `clearDisabled` defaults to `false`. Set it to `true` to disable the Reset button.
+- `allowReset` defaults to `true`. Set it to `false` to hide the Reset button and disable the reset keyboard shortcut.
+- `searchLabel` defaults to `'Search'`. Override it to customize the Search button label.
+- `resetLabel` defaults to `'Reset'`. Override it to customize the Reset button label.
 
 ## Outputs
 
--   `performSearch` emits when the Search button is clicked or when Enter is pressed inside the projected content while search is enabled.
--   `clear` emits when the Reset button is clicked or when Ctrl+Enter is pressed while reset is enabled.
+- `performSearch` emits when the Search button is clicked or when Enter is pressed inside the projected content while search is enabled.
+- `clear` emits when the Reset button is clicked or when Ctrl+Enter is pressed while reset is enabled.
 
 ## Content Projection
 
@@ -80,7 +80,7 @@ Project the filter controls inside the component. `SearchFilterComponent` provid
 
 ## Guidance
 
--   Keep the filter state in your own `FormGroup` or signals; `SearchFilterComponent` only renders the container and emits the actions.
--   Bind `submitDisabled` to form validity when search should only run for valid input.
--   Bind `clearDisabled` to pending state when a reset should be blocked during an in-flight request.
--   Use `performReset()` to both reset local state and trigger a fresh search when that matches the UX you want.
+- Keep the filter state in your own `FormGroup` or signals; `SearchFilterComponent` only renders the container and emits the actions.
+- Bind `submitDisabled` to form validity when search should only run for valid input.
+- Bind `clearDisabled` to pending state when a reset should be blocked during an in-flight request.
+- Use `performReset()` to both reset local state and trigger a fresh search when that matches the UX you want.

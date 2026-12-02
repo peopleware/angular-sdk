@@ -6,16 +6,22 @@ import { generateBaseResourceRequest } from './base/generate-base-resource-reque
 /**
  * The options for executing the postResource function.
  */
-export interface PostResourceOptions<TBodyEntity, TBodyDto, TResultDto, TResultEntity>
-    extends BaseResourceOptions<TResultDto, TResultEntity> {
+export interface PostResourceOptions<TBodyEntity, TBodyDto, TResultDto, TResultEntity> extends BaseResourceOptions<
+    TResultDto,
+    TResultEntity
+> {
     /** The body to send with the request. */
     body: () => TBodyEntity | undefined
     /** The mapper to map the body to the desired DTO format. */
     bodyMapper: (body: TBodyEntity) => TBodyDto
 }
 
-export interface PostResourceOptionsWithDefaultValue<TBodyEntity, TBodyDto, TResultDto, TResultEntity>
-    extends PostResourceOptions<TBodyEntity, TBodyDto, TResultDto, TResultEntity> {
+export interface PostResourceOptionsWithDefaultValue<
+    TBodyEntity,
+    TBodyDto,
+    TResultDto,
+    TResultEntity
+> extends PostResourceOptions<TBodyEntity, TBodyDto, TResultDto, TResultEntity> {
     resourceOptions: BaseResourceOptionsWithDefaultValue<TResultDto, TResultEntity>['resourceOptions']
 }
 

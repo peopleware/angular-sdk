@@ -6,6 +6,6 @@ Use `AbstractSearchFilterState` when a feature revolves around searchable or fil
 
 ## Usage Guidelines
 
--   Use it as the base for list features that manage filters, search requests, and result refreshes in a repeatable way.
--   Keep feature-specific filter fields in the derived class while reusing the shared search-state behavior.
--   Pair it with paged async results and table components when building search pages.
+- Use it as the base for list features that manage filters, search requests, and result refreshes in a repeatable way.
+- Keep feature-specific filter fields in the derived class while reusing the shared search-state behavior.
+- Pair it with paged async results and table components when building search pages.

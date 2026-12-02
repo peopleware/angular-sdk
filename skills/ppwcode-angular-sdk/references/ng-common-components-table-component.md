@@ -220,26 +220,26 @@ export class ExampleComponent {
 
 Use only the exported table APIs from `@ppwcode/ng-common-components` when defining columns:
 
--   `PpwTableModule` to make `ppw-table`, `ppw-column`, `ppw-column-header`, `ppw-column-cell`, and `ppw-empty-page` available.
--   `ppw-column` with public inputs such as `name`, `type`, `label`, `sortable`, `disableSortClear`, `sticky`, `stickyEnd`, `valueRetrieval`, `dateFormatFn`, and `numberFormatFn`.
--   `ppw-column-header` for a custom header template.
--   `ppw-column-cell` for a custom cell template. When you use it, the column `type` must be `"template"`.
--   `ppw-empty-page` for custom empty-page content.
+- `PpwTableModule` to make `ppw-table`, `ppw-column`, `ppw-column-header`, `ppw-column-cell`, and `ppw-empty-page` available.
+- `ppw-column` with public inputs such as `name`, `type`, `label`, `sortable`, `disableSortClear`, `sticky`, `stickyEnd`, `valueRetrieval`, `dateFormatFn`, and `numberFormatFn`.
+- `ppw-column-header` for a custom header template.
+- `ppw-column-cell` for a custom cell template. When you use it, the column `type` must be `"template"`.
+- `ppw-empty-page` for custom empty-page content.
 
 Avoid relying on internal table classes such as `TextColumn`, `NumberColumn`, `DateColumn`, or `TemplateColumn` in consumer code.
 
 ## Common Patterns
 
--   Use `valueRetrieval` when the displayed value comes from nested data or needs to be derived from the record.
--   Use `PPW_TABLE_DEFAULT_OPTIONS` to provide shared date and number formatting for all tables in a feature.
--   Use `PpwTableOptions` for widths, alignment, row click behavior, sticky header/footer, and selection rules.
--   Use `TableRecord<T>` in event handlers like `selectionChanged` and `orderChanged` when you need access to the original row object.
--   Bind the `sort` input and handle `sortChanged` if the sorted state lives outside the table component.
+- Use `valueRetrieval` when the displayed value comes from nested data or needs to be derived from the record.
+- Use `PPW_TABLE_DEFAULT_OPTIONS` to provide shared date and number formatting for all tables in a feature.
+- Use `PpwTableOptions` for widths, alignment, row click behavior, sticky header/footer, and selection rules.
+- Use `TableRecord<T>` in event handlers like `selectionChanged` and `orderChanged` when you need access to the original row object.
+- Bind the `sort` input and handle `sortChanged` if the sorted state lives outside the table component.
 
 ## Guidance
 
--   Import `PpwTableModule` instead of trying to import `TableComponent` directly in a standalone component.
--   Always provide a stable `trackBy` function so selection and drag behavior remain predictable.
--   Use `ignoreClick` for action columns so row click handlers do not fire when users press inline buttons.
--   Prefer `valueRetrieval` for text, number, and date columns; prefer `ppw-column-cell` only when the cell needs custom markup.
--   If you enable row selection, consider `disableRowSelection` for rows that should never be selectable.
+- Import `PpwTableModule` instead of trying to import `TableComponent` directly in a standalone component.
+- Always provide a stable `trackBy` function so selection and drag behavior remain predictable.
+- Use `ignoreClick` for action columns so row click handlers do not fire when users press inline buttons.
+- Prefer `valueRetrieval` for text, number, and date columns; prefer `ppw-column-cell` only when the cell needs custom markup.
+- If you enable row selection, consider `disableRowSelection` for rows that should never be selectable.

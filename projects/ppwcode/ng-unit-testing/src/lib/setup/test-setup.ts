@@ -10,9 +10,9 @@ import { provideStaticTranslations } from '../translations/provide-static-transl
  * at compile time when a fixture is instantiated.
  */
 export type InputBindings<TComponent> = {
-    [TKey in keyof TComponent as TComponent[TKey] extends InputSignal<unknown>
-        ? TKey
-        : never]: TComponent[TKey] extends InputSignal<infer TValue> ? TValue : never
+    [
+        TKey in keyof TComponent as TComponent[TKey] extends InputSignal<unknown> ? TKey : never
+    ]: TComponent[TKey] extends InputSignal<infer TValue> ? TValue : never
 }
 
 /**

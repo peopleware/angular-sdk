@@ -33,8 +33,8 @@ const spacings = Array.from({ length: 21 }, (_, i) => i)
             width: 25px;
 
             &--primary {
-            background: var(--ppw-primary-color);
-            color: var(--ppw-primary-contrast-color);
+                background: var(--ppw-primary-color);
+                color: var(--ppw-primary-contrast-color);
             }
 
             &--secondary {

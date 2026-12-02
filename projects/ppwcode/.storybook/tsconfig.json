@@ -8,11 +8,6 @@
         "rootDir": "../../../"
     },
     "exclude": ["../**/src/test.ts", "../**/src/**/*.spec.ts"],
-    "include": [
-        "../**/src/**/*.stories.*",
-        "../**/src/**/*.mdx",
-        "./preview.ts",
-        "./main.ts"
-    ],
+    "include": ["../**/src/**/*.stories.*", "../**/src/**/*.mdx", "./preview.ts", "./main.ts"],
     "files": ["./typings.d.ts"]
 }

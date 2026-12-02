@@ -113,29 +113,29 @@ export class ExampleComponent {
 
 `DashboardItemsTableComponent` works with these exported types from `@ppwcode/ng-common-components`:
 
--   `DashboardItemsTableComponent` as the standalone component.
--   `DashboardItem` to describe each card.
--   `DashboardItemAction` for card and button actions.
--   `DashboardOptions` for layout configuration.
+- `DashboardItemsTableComponent` as the standalone component.
+- `DashboardItem` to describe each card.
+- `DashboardItemAction` for card and button actions.
+- `DashboardOptions` for layout configuration.
 
 The component API is intentionally small:
 
--   `dashboardItems` is required and accepts an array of `DashboardItem`.
--   `dashboardOptions` is optional and currently supports `cardsAlignment: 'left' | 'center'`.
--   `executeAction` emits the clicked `DashboardItemAction | undefined`.
+- `dashboardItems` is required and accepts an array of `DashboardItem`.
+- `dashboardOptions` is optional and currently supports `cardsAlignment: 'left' | 'center'`.
+- `executeAction` emits the clicked `DashboardItemAction | undefined`.
 
 ## DashboardItem Shape
 
 Each `DashboardItem` can combine several presentation options:
 
--   `iconClass` renders a Font Awesome style icon when no custom template is provided.
--   `template` renders custom card content instead of the icon block.
--   `titleKey` and `descriptionKey` are passed through the translate pipe.
--   `defaultAction` is emitted when the main icon or custom template area is clicked.
--   `actions` renders buttons in the card footer.
--   `badgeContent` adds a badge to the card header.
--   `actionsDirection` controls whether the action buttons are laid out in a row or column.
--   `actionsAlignment` controls whether action buttons align to `start`, `center`, or `end`.
+- `iconClass` renders a Font Awesome style icon when no custom template is provided.
+- `template` renders custom card content instead of the icon block.
+- `titleKey` and `descriptionKey` are passed through the translate pipe.
+- `defaultAction` is emitted when the main icon or custom template area is clicked.
+- `actions` renders buttons in the card footer.
+- `badgeContent` adds a badge to the card header.
+- `actionsDirection` controls whether the action buttons are laid out in a row or column.
+- `actionsAlignment` controls whether action buttons align to `start`, `center`, or `end`.
 
 ## Action Handling
 
@@ -184,8 +184,8 @@ private createStatsItem(): DashboardItem {
 
 ## Guidance
 
--   Use `defaultAction` when clicking the card body should trigger the primary behavior.
--   Use `actions` when the card needs one or more explicit secondary actions.
--   Prefer `template` over `iconClass` when the card should preview richer content such as metrics, charts, or status blocks.
--   Keep `handleAction()` or the inline `(executeAction)` binding in the host component so action execution stays easy to test and reason about.
--   Provide `dashboardOptions` when card alignment matters for the page layout; otherwise the default component styling is sufficient.
+- Use `defaultAction` when clicking the card body should trigger the primary behavior.
+- Use `actions` when the card needs one or more explicit secondary actions.
+- Prefer `template` over `iconClass` when the card should preview richer content such as metrics, charts, or status blocks.
+- Keep `handleAction()` or the inline `(executeAction)` binding in the host component so action execution stays easy to test and reason about.
+- Provide `dashboardOptions` when card alignment matters for the page layout; otherwise the default component styling is sufficient.

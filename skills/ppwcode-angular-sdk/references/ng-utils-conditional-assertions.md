@@ -6,6 +6,6 @@ Use the conditional assertion helpers when code should fail fast or narrow types
 
 ## Usage Guidelines
 
--   Use them at boundaries where a missing or invalid value should immediately stop execution.
--   Keep the failure reason clear so debugging stays straightforward.
--   Prefer them over repetitive hand-written guard blocks when the shared helper expresses the intent better.
+- Use them at boundaries where a missing or invalid value should immediately stop execution.
+- Keep the failure reason clear so debugging stays straightforward.
+- Prefer them over repetitive hand-written guard blocks when the shared helper expresses the intent better.

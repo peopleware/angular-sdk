@@ -6,6 +6,6 @@ Use `PaginationBarComponent` when a screen needs simple pagination controls that
 
 ## Usage Guidelines
 
--   Pair it with list state that already knows total items, current page, and page size.
--   Use it as a presentation control, while keeping pagination state and data loading in the feature store or facade.
--   Align it with `@ppwcode/ng-router` pagination helpers when page state should also live in the URL.
+- Pair it with list state that already knows total items, current page, and page size.
+- Use it as a presentation control, while keeping pagination state and data loading in the feature store or facade.
+- Align it with `@ppwcode/ng-router` pagination helpers when page state should also live in the URL.

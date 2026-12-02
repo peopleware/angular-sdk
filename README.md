@@ -29,18 +29,18 @@ Documentation is available on a per-project basis.
 
 ## Package documentation
 
--   ng-async: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-async
--   ng-common-components: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-common-components
--   ng-common: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-common
--   ng-dialogs: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-dialogs
--   ng-forms: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-forms
--   ng-router: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-router
--   ng-router: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-router
--   ng-sdk: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-sdk
--   ng-state-management: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-state-management
--   ng-unit-testing: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-unit-testing
--   ng-utils: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-utils
--   ng-wireframe: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-wireframe
+- ng-async: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-async
+- ng-common-components: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-common-components
+- ng-common: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-common
+- ng-dialogs: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-dialogs
+- ng-forms: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-forms
+- ng-router: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-router
+- ng-router: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-router
+- ng-sdk: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-sdk
+- ng-state-management: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-state-management
+- ng-unit-testing: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-unit-testing
+- ng-utils: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-utils
+- ng-wireframe: https://github.com/peopleware/angular-sdk/tree/master/projects/ppwcode/ng-wireframe
 -
 
 ## Changelog generation
@@ -64,11 +64,11 @@ commit message. A normal merge can retain both a feature commit and a similarly 
 
 The policy lives in [cliff.toml](cliff.toml):
 
--   One SDK-wide changelog, split by existing stable tags such as `22.4.0`, with an Unreleased section for newer commits.
--   Sections for breaking changes, features, fixes, performance, reverts, and refactoring.
--   Dependency updates (`chore`/`build` with a `dependencies` or `deps` scope), documentation, other maintenance, and release
-    bookkeeping are omitted; explicitly marked breaking changes take precedence over these exclusions.
--   Legacy free-form messages appear under Other changes. The generator cannot infer their type or whether they break APIs.
+- One SDK-wide changelog, split by existing stable tags such as `22.4.0`, with an Unreleased section for newer commits.
+- Sections for breaking changes, features, fixes, performance, reverts, and refactoring.
+- Dependency updates (`chore`/`build` with a `dependencies` or `deps` scope), documentation, other maintenance, and release
+  bookkeeping are omitted; explicitly marked breaking changes take precedence over these exclusions.
+- Legacy free-form messages appear under Other changes. The generator cannot infer their type or whether they break APIs.
 
 For release preparation, preview the next version without creating a Git tag (replace the example version as needed):
 
@@ -80,7 +80,7 @@ To write that version into the complete changelog before the actual release tag 
 
 ```sh
 npm exec -- git-cliff --config cliff.toml --tag 22.5.0 --output CHANGELOG.md
-npm run format:prettier
+npm run format:oxfmt
 npm run format:lint
 ```
 
