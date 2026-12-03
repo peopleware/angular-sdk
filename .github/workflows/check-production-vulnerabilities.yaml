@@ -18,4 +18,5 @@ jobs:
               with:
                   node-version: '24.22.1'
                   cache: 'npm'
+            - run: npm ci --include=dev --ignore-scripts --no-audit
             - run: npm run ci:check-production-vulnerabilities
