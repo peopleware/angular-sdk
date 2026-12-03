@@ -5,7 +5,6 @@ on:
         types: [published]
 
 permissions:
-    id-token: write # Required for OIDC
     contents: read
 
 jobs:
@@ -17,7 +16,6 @@ jobs:
               with:
                   node-version: '24.22.1'
                   cache: 'npm'
-                  registry-url: 'https://registry.npmjs.org'
             - name: Update npm
               run: npm install -g npm@latest
             - run: npm run ci:check-production-vulnerabilities
@@ -31,14 +29,45 @@ jobs:
             - run: npm run ci:lint
             - run: npm run ci:build-libs
             - run: npm run ci:test-libs
-            - run: npm publish dist/ppwcode/ng-async --access public
-            - run: npm publish dist/ppwcode/ng-common --access public
-            - run: npm publish dist/ppwcode/ng-common-components --access public
-            - run: npm publish dist/ppwcode/ng-dialogs --access public
-            - run: npm publish dist/ppwcode/ng-forms --access public
-            - run: npm publish dist/ppwcode/ng-router --access public
-            - run: npm publish dist/ppwcode/ng-sdk --access public
-            - run: npm publish dist/ppwcode/ng-state-management --access public
-            - run: npm publish dist/ppwcode/ng-unit-testing --access public
-            - run: npm publish dist/ppwcode/ng-utils --access public
-            - run: npm publish dist/ppwcode/ng-wireframe --access public
+            - name: Archive tested packages
+              run: >-
+                  tar -cf "$RUNNER_TEMP/npm-packages.tar" -C dist/ppwcode
+                  ng-async ng-common ng-common-components ng-dialogs ng-forms
+                  ng-router ng-sdk ng-state-management ng-unit-testing ng-utils ng-wireframe
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: npm-packages
+                  path: ${{ runner.temp }}/npm-packages.tar
+                  if-no-files-found: error
+
+    publish:
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            id-token: write # Required for OIDC
+            contents: read
+        steps:
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: '24.22.1'
+                  package-manager-cache: false
+                  registry-url: 'https://registry.npmjs.org'
+            - uses: actions/download-artifact@v8
+              with:
+                  name: npm-packages
+                  path: ${{ runner.temp }}/npm-packages
+            - name: Extract tested packages
+              run: |
+                  mkdir -p dist/ppwcode
+                  tar -xpf "$RUNNER_TEMP/npm-packages/npm-packages.tar" -C dist/ppwcode
+            - run: npm publish dist/ppwcode/ng-async --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-common --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-common-components --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-dialogs --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-forms --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-router --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-sdk --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-state-management --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-unit-testing --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-utils --access public --ignore-scripts
+            - run: npm publish dist/ppwcode/ng-wireframe --access public --ignore-scripts
