@@ -19,7 +19,7 @@
         "ci:lint": "npm run lint:oxfmt && npm run lint:lint",
         "ci:build": "ng build ppwcode --base-href /angular-sdk/ --deploy-url /angular-sdk/",
         "ci:build-libs": "./scripts/ci/build-libs.sh",
-        "ci:check-production-vulnerabilities": "npx better-npm-audit audit --production",
+        "ci:check-production-vulnerabilities": "better-npm-audit audit --production",
         "storybook": "ng run ppwcode:storybook",
         "retire": "retire --outputformat cyclonedx"
     },
@@ -72,6 +72,7 @@
         "@typescript-eslint/parser": "8.58.2",
         "angular-eslint": "22.5.0",
         "axe-core": "4.12.1",
+        "better-npm-audit": "4.2.2",
         "concurrently": "8.2.1",
         "copyfiles": "2.4.1",
         "eslint": "9.33.0",
