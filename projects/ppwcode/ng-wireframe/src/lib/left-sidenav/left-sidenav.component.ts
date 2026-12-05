@@ -102,7 +102,7 @@ export class LeftSidenavComponent {
         }
 
         if (navigationItem.isExternalLink) {
-            window.open(navigationItem.fullRouterPath, '_blank')
+            window.open(navigationItem.fullRouterPath, '_blank', 'noopener,noreferrer')
             this.navigated.emit(navigationItem)
         } else if ((navigationItem.children?.length ?? 0) > 0) {
             this.toggleNavigationItemOpened(navigationItem)
