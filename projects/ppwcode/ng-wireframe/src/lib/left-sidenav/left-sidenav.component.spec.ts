@@ -138,7 +138,7 @@ describe('Left sidenav component', () => {
 
             component.onClickNavigationItem(item)
 
-            expect(open).toHaveBeenCalledExactlyOnceWith(item.fullRouterPath, '_blank')
+            expect(open).toHaveBeenCalledExactlyOnceWith(item.fullRouterPath, '_blank', 'noopener,noreferrer')
             expect(navigate).not.toHaveBeenCalled()
             expect(navigated).toHaveBeenCalledExactlyOnceWith(item)
             expect(component.navigationItemIsOpened(item)).toBe(false)
@@ -182,7 +182,7 @@ describe('Left sidenav component', () => {
         expect(button.hasAttribute('href')).toBe(false)
         button.click()
 
-        expect(open).toHaveBeenCalledExactlyOnceWith(item.fullRouterPath, '_blank')
+        expect(open).toHaveBeenCalledExactlyOnceWith(item.fullRouterPath, '_blank', 'noopener,noreferrer')
         expect(navigate).not.toHaveBeenCalled()
         expect(navigated).toHaveBeenCalledExactlyOnceWith(expect.objectContaining(item))
     })
@@ -388,7 +388,7 @@ describe('Left sidenav component', () => {
             component.onClickNavigationItem(disabledNavigationItem)
 
             expect(navigate).toHaveBeenCalledExactlyOnceWith(enabledNavigationItem.fullRouterPath)
-            expect(open).toHaveBeenCalledExactlyOnceWith(external.fullRouterPath, '_blank')
+            expect(open).toHaveBeenCalledExactlyOnceWith(external.fullRouterPath, '_blank', 'noopener,noreferrer')
             expect(component.navigationItemIsOpened(childrenNavigationItem)).toBe(true)
             expect(navigated.mock.calls).toEqual([[enabledNavigationItem], [external]])
         })
@@ -469,7 +469,7 @@ describe('Left sidenav component', () => {
         expect(button.hasAttribute('href')).toBe(false)
         button.click()
 
-        expect(open).toHaveBeenCalledExactlyOnceWith(undefined, '_blank')
+        expect(open).toHaveBeenCalledExactlyOnceWith(undefined, '_blank', 'noopener,noreferrer')
         expect(navigated).toHaveBeenCalledExactlyOnceWith(expect.objectContaining(item))
         expect(navigate).not.toHaveBeenCalled()
     })
@@ -600,7 +600,7 @@ describe('Left sidenav component', () => {
             expect(element.getAttribute('href')).toBe(item.fullRouterPath)
             expect(open).not.toHaveBeenCalled()
         } else {
-            expect(open).toHaveBeenCalledExactlyOnceWith(item.fullRouterPath, '_blank')
+            expect(open).toHaveBeenCalledExactlyOnceWith(item.fullRouterPath, '_blank', 'noopener,noreferrer')
         }
     })
 })
