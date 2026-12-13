@@ -356,6 +356,24 @@ describe('TableComponent', () => {
         expect(tableComponent.dataSource().data[3].mappedValues['weight']).toBe(9.01)
     })
 
+    it('should format timestamp zero and skip null and undefined dates', async () => {
+        fixture.componentInstance.data.set([
+            { ...MOCK_ELEMENT_DATA[0], timestamp: 0 },
+            { ...MOCK_ELEMENT_DATA[1], timestamp: null },
+            { ...MOCK_ELEMENT_DATA[2], timestamp: undefined }
+        ])
+        fixture.componentInstance.columns.set([
+            { name: 'timestamp', label: 'Timestamp', type: ColumnType.Date, dateFormatter: String }
+        ])
+        await fixture.whenStable()
+
+        expect(tableComponent.dataSource().data.map((row) => row.mappedValues['timestamp'])).toEqual([
+            '0',
+            undefined,
+            undefined
+        ])
+    })
+
     it('should map undefined js date column property', async () => {
         fixture.componentInstance.columns.update((cols) => {
             return [
