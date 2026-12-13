@@ -58,8 +58,13 @@ export class FormTableComponent<TRecord> extends AbstractTableComponent<TRecord>
     }
 
     public removeControl(control: FormGroup): void {
-        const formGroups = (this.data() as FormArray<FormGroup>) ?? []
-        formGroups.removeAt(formGroups.controls.findIndex((fg) => fg === control))
+        const formGroups = this.data() as FormArray<FormGroup>
+        const index = formGroups.controls.indexOf(control)
+        if (index === -1) {
+            return
+        }
+
+        formGroups.removeAt(index)
         this.refreshDataSource(formGroups)
     }
 
