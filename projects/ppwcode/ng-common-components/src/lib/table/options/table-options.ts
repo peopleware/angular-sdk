@@ -25,7 +25,7 @@ export interface PpwTableOptions<TRecord> {
      * Configuration for the footer of the table.
      */
     footer?: {
-        /** Whether the header should stick to the top of the table when scrolling. */
+        /** Whether the footer should stick to the bottom of the table when scrolling. */
         sticky?: boolean
         /** CSS styles to conditionally apply to the header cells of the given columns. */
         styles?: Partial<Record<string, () => StyleValue>>

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, signal, ViewChild, WritableSignal }
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideTranslateService } from '@ngx-translate/core'
 import { ColumnType } from './columns/column'
+import { PpwTableOptions } from './options/table-options'
 
 import { TableComponent } from './table.component'
 import { PpwTableModule } from './table.module'
@@ -98,6 +99,7 @@ export function getJsDateFormatter(): (value: Date) => string {
             [data]="data()"
             [trackBy]="trackBy"
             [footerData]="footerData()"
+            [options]="options()"
             [expandable]="expandable()"
             [expandableTemplate]="expandableTemplate"
         >
@@ -139,6 +141,7 @@ class TestTableComponent {
     public data: WritableSignal<Array<PeriodicElement>> = signal(MOCK_ELEMENT_DATA)
     public trackBy = (index: number, record: PeriodicElement) => record.position
     public footerData: WritableSignal<Record<string, unknown> | undefined> = signal(undefined)
+    public readonly options = signal<PpwTableOptions<PeriodicElement> | undefined>(undefined)
     public expandable: WritableSignal<boolean> = signal(false)
 }
 
@@ -180,6 +183,21 @@ describe('TableComponent', () => {
         expect(table).toBeTruthy()
         const rows = fixture.nativeElement.querySelectorAll('tr')
         expect(rows.length).toBeGreaterThan(0)
+    })
+
+    it.each([
+        { header: true, footer: false },
+        { header: false, footer: true }
+    ])('should set sticky rows independently for header=$header and footer=$footer', async ({ header, footer }) => {
+        const footerFixture = TestBed.createComponent(TestTableComponent)
+        footerFixture.componentInstance.footerData.set({ symbol: 'ALL' })
+        footerFixture.componentInstance.options.set({ header: { sticky: header }, footer: { sticky: footer } })
+        footerFixture.detectChanges()
+        await footerFixture.whenStable()
+
+        const table: HTMLTableElement = footerFixture.nativeElement.querySelector('table')
+        expect(table.querySelector('thead th')?.classList.contains('mat-mdc-table-sticky')).toBe(header)
+        expect(table.querySelector('tfoot td')?.classList.contains('mat-mdc-table-sticky')).toBe(footer)
     })
 
     it('should use the default expand row translation', async () => {
