@@ -228,7 +228,9 @@ export abstract class AbstractTableComponent<TRecord, TData = FormArray<FormGrou
                 const dateColumn = column as DateColumn<unknown, unknown>
                 const mappedDateValue: unknown | undefined = getColumnValue(dateColumn, record)
 
-                return mappedDateValue ? dateColumn.formatFn(mappedDateValue) : undefined
+                return mappedDateValue !== null && mappedDateValue !== undefined
+                    ? dateColumn.formatFn(mappedDateValue)
+                    : undefined
             }
             case ColumnType.Number: {
                 const numberColumn = column as NumberColumn<unknown>
