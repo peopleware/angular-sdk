@@ -180,7 +180,7 @@
             <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="ppw-table-expanded-row"></tr>
         }
         @if (footerData() !== undefined) {
-            <tr mat-footer-row *matFooterRowDef="columnNames(); sticky: !!options()?.header?.sticky"></tr>
+            <tr mat-footer-row *matFooterRowDef="columnNames(); sticky: !!options()?.footer?.sticky"></tr>
         }
         <tr *matNoDataRow>
             <td [attr.colspan]="columnNames().length" class="ppw-table-no-data-row">
