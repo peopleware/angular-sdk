@@ -1,5 +1,33 @@
 # Changelog
 
+## 22.6.2 - 2026-12-14
+
+[Compare changes](https://github.com/peopleware/angular-sdk/compare/22.6.1...22.6.2)
+
+### Fixes
+
+- **all:** Add explicit button types ([1de902f](https://github.com/peopleware/angular-sdk/commit/1de902fda2d2fa892b8749d474fa617ab92a7e23))
+
+- **router:** Isolate new tabs from openers and suppress referrers ([40f2fec](https://github.com/peopleware/angular-sdk/commit/40f2fec77843bf282cb0cc1180395545ee5921ed))
+
+- **wireframe:** Isolate external sidenav tabs and suppress referrers ([fe30e5e](https://github.com/peopleware/angular-sdk/commit/fe30e5e7dcabb15aee24b960d33e9145abaeccb7))
+
+- **common-components:** Preserve timestamp zero in table date columns ([1b7bbfa](https://github.com/peopleware/angular-sdk/commit/1b7bbfadfb45986a151e5c725a52a97e91cda08d))
+
+- **common-components:** Ignore unknown controls in form table removal ([0230878](https://github.com/peopleware/angular-sdk/commit/02308784d97b3e3b0dd2965f993f7baf0ad2a1d0))
+
+- **common-components:** Honor the sticky table footer setting independently ([e0ace96](https://github.com/peopleware/angular-sdk/commit/e0ace9674ae03384df3a5caa49f4831794287eb2))
+
+### Security
+
+- Isolate npm publishing OIDC permissions
+
+- Pin local better-npm-audit dependency
+
+### Other changes
+
+- Switch repo from Prettier to oxfmt
+
 ## 22.6.1 - 2026-11-15
 
 [Compare changes](https://github.com/peopleware/angular-sdk/compare/22.6.0...22.6.1)
@@ -302,7 +330,7 @@
 
 - Upgrade eslint libraries to a version that is compatible with the typescript version being used ([dc382e9](https://github.com/peopleware/angular-sdk/commit/dc382e9bfeef3ff9032fd932ae53dffd441c2f47))
 
-- Add missing mat-footer-cell to the expand column in table.component.html and corrected the colspan calculation in table.component.html for the \*matNoDataRow. Also update the unit test. ([2b56c44](https://github.com/peopleware/angular-sdk/commit/2b56c44837631add1eeccb16c4a01da9eb5d047e))
+- Add missing mat-footer-cell to the expand column in table.component.html and corrected the colspan calculation in table.component.html for the *matNoDataRow. Also update the unit test. ([2b56c44](https://github.com/peopleware/angular-sdk/commit/2b56c44837631add1eeccb16c4a01da9eb5d047e))
 
 - Bugfix(ng-common-components) Fix combined usage of table footer row and expandable rows. (#129) ([9ce28f9](https://github.com/peopleware/angular-sdk/commit/9ce28f92549c1be2e5089cf2f77e7123fca84ba6))
 
@@ -912,7 +940,7 @@
 
 - Nest components pages under a Components menu item ([cd14720](https://github.com/peopleware/angular-sdk/commit/cd1472082c558775817b2876d28145971372fe2f))
 
-- Fix issue with equality on items in the \_openedNavigationItems array. This resolves the problem that nested menu items didn't open correctly ([6d947fe](https://github.com/peopleware/angular-sdk/commit/6d947fe710ec6e1b87a7bcd2e2526b627814a2ae))
+- Fix issue with equality on items in the _openedNavigationItems array. This resolves the problem that nested menu items didn't open correctly ([6d947fe](https://github.com/peopleware/angular-sdk/commit/6d947fe710ec6e1b87a7bcd2e2526b627814a2ae))
 
 ## 19.7.0 - 2025-05-22
 
@@ -1428,7 +1456,7 @@
 
 - Update ng-matero extension internally to 17.1.2 ([4b6c81b](https://github.com/peopleware/angular-sdk/commit/4b6c81b57267bc4af0c1601ea5d5177492a665b8))
 
-- Remove custom \*cdkDragPlaceholder in table to fix "No provider for InjectionToken CDK_DRAG_PARENT" ([c4daae5](https://github.com/peopleware/angular-sdk/commit/c4daae5139bb0b2641188e6703e5906c66a08c1e))
+- Remove custom *cdkDragPlaceholder in table to fix "No provider for InjectionToken CDK_DRAG_PARENT" ([c4daae5](https://github.com/peopleware/angular-sdk/commit/c4daae5139bb0b2641188e6703e5906c66a08c1e))
 
 ## 0.0.72 - 2024-03-08
 
