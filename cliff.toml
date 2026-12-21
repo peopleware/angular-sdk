@@ -15,12 +15,12 @@ body = """
 {% endif %}
 {% for group, commits in commits | group_by(attribute="group") %}
 ### {{ group | striptags | trim }}
-{% for commit in commits %}
-- {% if commit.scope %}**{{ commit.scope | replace(from="*", to="all") }}:** {% endif %}{{ commit.message | split(pat="\n") | first | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/peopleware/angular-sdk/commit/{{ commit.id }}))
-{% if commit.breaking_description %}
-  > {{ commit.breaking_description | replace(from="\n", to="\n  > ") }}
-{% endif %}
-{% endfor %}
+
+| Scope | Description | Commit |
+| --- | --- | --- |
+{%- for commit in commits %}
+| {{ commit.scope | default(value="") | replace(from="*", to="all") | replace(from="|", to="&#124;") }} | {{ commit.message | split(pat="\n") | first | upper_first | replace(from="|", to="&#124;") }}{% if commit.breaking_description %}<br>{{ commit.breaking_description | replace(from="|", to="&#124;") | replace(from="\n", to="<br>") }}{% endif %} | [{{ commit.id | truncate(length=7, end="") }}](https://github.com/peopleware/angular-sdk/commit/{{ commit.id }}) |
+{%- endfor %}
 {% endfor %}
 """
 trim = true
