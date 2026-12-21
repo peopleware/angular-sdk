@@ -1,5 +1,13 @@
 # Changelog
 
+## 22.6.3 - 2026-12-21
+
+[Compare changes](https://github.com/peopleware/angular-sdk/compare/22.6.2...22.6.3)
+
+### Fixes
+
+- **common-components:** Fix undefined check in getPossibleNestedValue after changing != to !== ([f5d83cd](https://github.com/peopleware/angular-sdk/commit/f5d83cd4a51e12cc3fab96c29225dea546a2057f))
+
 ## 22.6.2 - 2026-12-14
 
 [Compare changes](https://github.com/peopleware/angular-sdk/compare/22.6.1...22.6.2)
@@ -18,15 +26,43 @@
 
 - **common-components:** Honor the sticky table footer setting independently ([e0ace96](https://github.com/peopleware/angular-sdk/commit/e0ace9674ae03384df3a5caa49f4831794287eb2))
 
-### Security
+### Refactoring
 
-- Isolate npm publishing OIDC permissions
+- **demo-app:** Use signal in memory logging demo to fix angular doctor error about getter used in template ([2bb98f9](https://github.com/peopleware/angular-sdk/commit/2bb98f9a537952b4fc0d87e5966ac4de90335f1a))
 
-- Pin local better-npm-audit dependency
+- **ng-async:** Split async result directives into separate files ([81a3822](https://github.com/peopleware/angular-sdk/commit/81a3822c9d974c3ba71c14e2ca76e81b4b7058fe))
+
+- **all:** Make story inputs public readonly ([3b22a38](https://github.com/peopleware/angular-sdk/commit/3b22a38f01f457359fad04594957fe4047e1f6fa))
+
+- **ng-common-components:** Use inject in dynamic cell directive ([3a09390](https://github.com/peopleware/angular-sdk/commit/3a093904651582c71620f917063ddf9d5f290e4d))
+
+- **ng-common-components:** Use strict null checks in table ([b4ca80b](https://github.com/peopleware/angular-sdk/commit/b4ca80b26e2a914bced7aa4253d16455cd952b42))
+
+- **ng-common-components:** Make table story output public readonly ([89ef5d7](https://github.com/peopleware/angular-sdk/commit/89ef5d704a4b866a2a7ba32999e3537a4c4c4a0f))
 
 ### Other changes
 
-- Switch repo from Prettier to oxfmt
+- Update Prettier to latest version ([d34b6a2](https://github.com/peopleware/angular-sdk/commit/d34b6a24151603b57c6fd9dbcbdf5989a78f503d))
+
+- Run `npm run format:prettier` ([0e0cc3c](https://github.com/peopleware/angular-sdk/commit/0e0cc3c16e39234c5be09c3a3efca155ea82d9ef))
+
+- Add oxfmt dependency ([7a1fa0d](https://github.com/peopleware/angular-sdk/commit/7a1fa0d2d584a3c3dcbe38034174b3c0a691d54e))
+
+- Migrate Prettier config to oxfmt ([f5eb800](https://github.com/peopleware/angular-sdk/commit/f5eb800b6dfbcd3d799192c01876655c0851d2c0))
+
+- Run oxfmt ([2c5d4e3](https://github.com/peopleware/angular-sdk/commit/2c5d4e317db5bdbbfd56c3fbe0bde0a0cbe422b7))
+
+- Uninstall prettier, prettier-config-standard and cross-env ([d8c7b02](https://github.com/peopleware/angular-sdk/commit/d8c7b02c3be8099861977b855c773eec8c0c1c83))
+
+- Update scripts to use oxfmt instead of Prettier ([8e41b01](https://github.com/peopleware/angular-sdk/commit/8e41b010248d75e33f1adb93bc02fd8f39ccf14c))
+
+- Remove leftover Prettier configuration ([8e2341c](https://github.com/peopleware/angular-sdk/commit/8e2341c2c0a7c763b6abf1670acbdd505db5aad2))
+
+- Add gitattributes to normalize line endings ([174d8a1](https://github.com/peopleware/angular-sdk/commit/174d8a1a74351e4a420df5bdb48ea5fc63b1466d))
+
+- Isolate npm publishing OIDC permissions ([9b156e0](https://github.com/peopleware/angular-sdk/commit/9b156e051e28444d0e637ad59751ddd3b325a31d))
+
+- Pin local better-npm-audit dependency ([e867449](https://github.com/peopleware/angular-sdk/commit/e86744918369193f475530fb606f81352fd583cf))
 
 ## 22.6.1 - 2026-11-15
 
